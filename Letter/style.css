@@ -1,0 +1,143 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', serif;
+  height: 100vh;
+  overflow: hidden;
+  color: #f5f5f5;
+}
+
+/* 🌊 Animated Wavy Background */
+.background {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(26,26,46,0.65),
+    rgba(26,49,113,0.65),
+    rgba(12,79,160,0.65)
+  );
+  background-size: 300% 300%;
+  animation: wave 12s ease-in-out infinite;
+  z-index: -2;
+}
+
+#bgImage {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.8s ease, transform 6s ease;
+  z-index: -1;
+}
+
+#bgImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+#bgImage:not(.final-bg) {
+  transform: scale(1.05);
+}
+
+@keyframes wave {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 📱 Center Card */
+.card {
+  height: 100vh;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.visual {
+  font-size: 3rem;
+  opacity: 0;
+  animation: fadeIn 0.8s forwards;
+}
+
+#typed {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  min-height: 4em;
+  text-shadow: 0 0 12px rgba(255,255,255,0.15);
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 26px;
+  border: none;
+  border-radius: 20px;
+  background: #e94560;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeIn 0.6s forwards;
+}
+
+.music-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  background: rgba(0,0,0,0.4);
+  border: none;
+  border-radius: 50%;
+  padding: 10px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: white;
+  z-index: 10;
+}
+
+.final-bg {
+  animation: zoomOut 18s ease-in-out forwards;
+}
+
+.card {
+  transition: opacity 1.2s ease;
+}
+
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* 💻 Desktop tweaks */
+@media (min-width: 768px) {
+  #typed {
+    font-size: 1.3rem;
+    max-width: 600px;
+    text-shadow: 0 0 12px rgba(255,255,255,0.15);
+  }
+
+  .visual {
+    font-size: 3.5rem;
+  }
+}
+
+#cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to { visibility: hidden; }
+}
